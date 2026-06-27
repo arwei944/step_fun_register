@@ -1,0 +1,79 @@
+# Step Fun 自动注册工具配置文件
+
+# 浏览器配置
+browser:
+  headless: false                    # 是否无头模式运行
+  window_size: "1920,1080"
+  user_agent: ""                     # 留空则自动生成随机 UA
+  proxy: ""                          # 代理地址，格式: http://ip:port
+
+# 注册信息配置
+account:
+  # 注册方式: phone | email
+  method: "phone"
+  
+  # 手机号配置（如果 method=phone）
+  phone:
+    # 短信验证码接收服务: 5sim | sms_activate | manual
+    sms_service: "manual"
+    
+    # 5sim 配置
+    sms_5sim:
+      api_key: ""
+      country: "any"                   # 国家代码，any 表示任意国家
+      operator: "any"                  # 运营商，any 表示任意运营商
+    
+    # sms-activate 配置
+    sms_activate:
+      api_key: ""
+      country: "0"                     # 国家代码，0 表示俄罗斯
+      operator: "any"
+    
+    # 手动模式配置（使用真实手机号）
+    sms_manual:
+      phone: ""                        # 真实手机号，格式: +8613800000000
+  
+  # 邮箱配置（如果 method=email）
+  email:
+    domain: "tempmail.plus"          # 临时邮箱服务商
+    api_key: ""
+
+# 验证码处理配置
+captcha:
+  # 处理方式: local_ocr | manual | third_party
+  mode: "third_party"
+  
+  # 第三方打码平台配置（支持滑块验证码）
+  third_party:
+    platform: "jisu"                 # jisu | chaojiying | ruokuai
+    username: ""
+    password: ""
+    soft_id: ""                      # 软件 ID
+    
+  # 滑块验证码配置
+  slider:
+    enabled: true                    # 是否启用滑块验证处理
+    auto_drag: false                 # 是否自动拖动（需要第三方平台识别缺口位置）
+    manual_wait_timeout: 120         # 手动拖动等待时间（秒）
+    
+  # 本地 OCR 配置
+  local_ocr:
+    use_ddddocr: true               # 使用 ddddocr（推荐）
+    tesseract_path: ""               # Tesseract 安装路径（备用）
+    lang: "eng"
+    
+  # 手动模式配置
+  manual:
+    timeout: 120                     # 等待手动输入的秒数
+
+# 注册流程配置
+registration:
+  max_retries: 3                     # 最大重试次数
+  retry_delay: 5                     # 重试间隔（秒）
+  auto_confirm_email: true           # 自动确认邮件（如果支持）
+  
+# 输出配置
+output:
+  save_dir: "./accounts"
+  file_format: "json"               # json | csv | txt
+  include_password: true             # 是否保存密码
